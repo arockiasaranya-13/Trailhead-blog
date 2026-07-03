@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TRAILHEAD — field dispatches, gear notes and slow-travel writing from Jonas Reyes, six years and thirty-eight countries into a life measured in footsteps.">
+<title>TRAILHEAD — Field Dispatches from the Edges of the Map</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#home" class="logo">TRAIL<span>HEAD</span></a>
+
+    <nav class="nav-wrap">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#dispatches">Dispatches</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reports">Reports</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Toggle search" aria-expanded="false">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle day and night mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <form class="search-form" id="searchForm">
+    <input type="search" id="searchBox" placeholder="Search dispatches, gear notes, places…" aria-label="Search">
+    <button type="submit" aria-label="Submit search"><i class="fa-solid fa-arrow-right"></i></button>
+  </form>
+
+  <div class="progress-track" id="progressTrack" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+    <button class="waypoint" data-section="home" style="left:4%"><span>Home</span></button>
+    <button class="waypoint" data-section="dispatches" style="left:28%"><span>Dispatches</span></button>
+    <button class="waypoint" data-section="about" style="left:54%"><span>About</span></button>
+    <button class="waypoint" data-section="reports" style="left:76%"><span>Reports</span></button>
+    <button class="waypoint" data-section="contact" style="left:95%"><span>Contact</span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <svg class="hero-contours" id="heroContours" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <path class="contour c1" d="M-50,650 C150,600 300,700 500,640 C700,580 850,660 1050,600 C1150,570 1250,600 1300,580" />
+    <path class="contour c2" d="M-50,560 C180,500 340,600 520,540 C720,470 860,560 1080,500 C1180,470 1260,500 1320,480" />
+    <path class="contour c3" d="M-50,470 C200,400 360,500 540,440 C740,370 880,460 1100,400 C1200,370 1270,400 1330,380" />
+    <path class="contour c4" d="M-50,380 C220,300 380,400 560,340 C760,270 900,360 1120,300 C1220,270 1280,300 1340,280" />
+  </svg>
+
+  <div class="hero-inner">
+    <p class="eyebrow">Field Dispatches — Live Log</p>
+    <h1>Notes from wherever<br>the trail bends next.</h1>
+    <p class="hero-sub">Currently transcribed from <span class="typed" id="typedLocation"></span><span class="type-cursor">|</span></p>
+
+    <div class="hero-meta">
+      <span id="greeting">reading the weather…</span>
+      <span class="divider">·</span>
+      <span id="timeDisplay" class="mono">--:--:--</span>
+      <span class="status-badge" id="liveStatus">off grid</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#dispatches" class="btn btn-primary">Read the Dispatches</a>
+      <a href="#about" class="btn btn-ghost">Meet the Writer</a>
+    </div>
+  </div>
+
+  <a href="#dispatches" class="scroll-cue" aria-label="Scroll to dispatches"><span></span></a>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats reveal" id="stats">
+  <div class="stat">
+    <span class="stat-number" data-target="38">0</span>
+    <p>Countries Logged</p>
+  </div>
+  <div class="stat">
+    <span class="stat-number" data-target="212">0</span>
+    <p>Nights Under Canvas</p>
+  </div>
+  <div class="stat">
+    <span class="stat-number" data-target="1840" data-suffix=" mi">0</span>
+    <p>Trail Miles Written</p>
+  </div>
+  <div class="stat">
+    <span class="stat-number" data-target="6">0</span>
+    <p>Years on the Move</p>
+  </div>
+</section>
+
+<!-- ============ DISPATCHES ============ -->
+<section class="container" id="dispatches">
+
+  <div class="posts-container">
+
+    <article class="dispatch-card reveal">
+      <div class="card-image">
+        <img src="assets/img.png" alt="Terraced rice fields climbing a misty mountainside at golden hour" loading="lazy">
+        <span class="card-no mono">No. 042</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta mono">
+          <span><i class="fa-regular fa-clock"></i> 28 June 2026</span>
+          <span>8 min read</span>
+          <span class="tag-pill">Mountains</span>
+        </p>
+        <h3 class="card-title">Above Sapa: A Morning Walking the Rice Terraces</h3>
+        <p class="text">I left before the mist burned off, following a mud ridge no wider than a boot, cut into the hillside by hands that stopped counting generations a while ago. Somewhere below, a farmer was already knee-deep in a paddy, and lifted one hand off her hoe just long enough to wave.</p>
+        <p class="text">The sun cleared the far ridge slowly, and the standing water in each terrace caught it in turn, like someone lighting lamps down a staircase. By the time the whole hillside was gold I'd stopped taking photos — some scale only holds still in a notebook, if it holds still anywhere at all.</p>
+        <div class="links">
+          <a href="#" class="user"><i class="fa-regular fa-user"></i><span>Jonas Reyes</span></a>
+          <a href="#" class="icon"><i class="fa-regular fa-comment"></i><span>34</span></a>
+          <a href="#" class="icon"><i class="fa-regular fa-share-from-square"></i><span>61</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="dispatch-card reveal">
+      <div class="card-image">
+        <img src="assets/pic.png" alt="Railway tracks leading into a golden sunset through the forest" loading="lazy">
+        <span class="card-no mono">No. 041</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta mono">
+          <span><i class="fa-regular fa-clock"></i> 14 June 2026</span>
+          <span>6 min read</span>
+          <span class="tag-pill tag-teal">Slow Travel</span>
+        </p>
+        <h3 class="card-title">The Last Light on a Single-Track Line</h3>
+        <p class="text">There was no dining car, no announcement, and for the last hour, no other passenger — just me, a fold-down seat, and a single track laid straight into the sun. The rails went gold before the trees did, two long lines of light pulling the whole carriage forward.</p>
+        <p class="text">I'd boarded to get somewhere. Somewhere around the second hour I stopped minding that we hadn't arrived. The point of a train like this isn't the station at the end of it — it's the four hours where nobody expects anything of you but to watch the light change.</p>
+        <div class="links">
+          <a href="#" class="user"><i class="fa-regular fa-user"></i><span>Jonas Reyes</span></a>
+          <a href="#" class="icon"><i class="fa-regular fa-comment"></i><span>52</span></a>
+          <a href="#" class="icon"><i class="fa-regular fa-share-from-square"></i><span>88</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="dispatch-card reveal">
+      <div class="card-image">
+        <img src="assets/pic2.png" alt="A glacial turquoise lake beneath sunlit mountain peaks at dawn" loading="lazy">
+        <span class="card-no mono">No. 040</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta mono">
+          <span><i class="fa-regular fa-clock"></i> 30 May 2026</span>
+          <span>10 min read</span>
+          <span class="tag-pill">Mountains</span>
+        </p>
+        <h3 class="card-title">Dawn at a Lake the Colour of Glass</h3>
+        <p class="text">We hiked in the dark to beat the day-trippers, headlamps off for the last stretch once our eyes adjusted. The lake was still black when we arrived — glacial water holds the cold of the night longer than the air does — and the only sound was rock underfoot settling back into place.</p>
+        <p class="text">Then the first peak caught fire. Not the lake, not yet — just the very top of the ridge, turned the colour of a coal. It took eleven minutes, by my watch, for that light to walk itself down the rock and finally reach the water, and turn the whole basin the impossible blue it's known for.</p>
+        <div class="links">
+          <a href="#" class="user"><i class="fa-regular fa-user"></i><span>Jonas Reyes</span></a>
+          <a href="#" class="icon"><i class="fa-regular fa-comment"></i><span>41</span></a>
+          <a href="#" class="icon"><i class="fa-regular fa-share-from-square"></i><span>73</span></a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="sidebar">
+
+    <div class="box about-box reveal" id="about">
+      <h3 class="title">about the writer</h3>
+      <div class="about">
+        <img src="assets/user.png" alt="Portrait of Jonas Reyes">
+        <h3>Jonas Reyes</h3>
+        <p>Six years spent measuring the world in footsteps — from the salt flats of Bolivia to the ridgelines of the Faroes. TRAILHEAD is where the notebook empties out: gear failures, weather that didn't behave, and the small human moments between two GPS pins.</p>
+        <div class="follow">
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Strava"><i class="fab fa-strava"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="box reveal">
+      <h3 class="title">categories</h3>
+      <div class="category">
+        <a href="#">mountains <span>38</span></a>
+        <a href="#">islands <span>21</span></a>
+        <a href="#">deserts <span>14</span></a>
+        <a href="#">rivers &amp; coastlines <span>27</span></a>
+        <a href="#">gear notes <span>19</span></a>
+        <a href="#">trail food <span>12</span></a>
+        <a href="#">night skies <span>9</span></a>
+        <a href="#">slow travel <span>24</span></a>
+      </div>
+    </div>
+
+    <div class="box reveal">
+      <h3 class="title">popular dispatches</h3>
+      <div class="p-post">
+        <a href="#">
+          <h3>No. 036 — What Altitude Does to an Argument</h3>
+          <span class="mono"><i class="fa-regular fa-clock"></i>Feb 2026</span>
+        </a>
+        <a href="#">
+          <h3>No. 029 — Learning to Read a Whiteout</h3>
+          <span class="mono"><i class="fa-regular fa-clock"></i>Nov 2025</span>
+        </a>
+        <a href="#">
+          <h3>No. 018 — The Last Village Before the Glacier</h3>
+          <span class="mono"><i class="fa-regular fa-clock"></i>Jul 2025</span>
+        </a>
+        <a href="#">
+          <h3>No. 011 — A Season of Wrong Turns</h3>
+          <span class="mono"><i class="fa-regular fa-clock"></i>Mar 2025</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="box reveal">
+      <h3 class="title">field tags</h3>
+      <div class="tags">
+        <a href="#">altitude</a>
+        <a href="#">wildcamping</a>
+        <a href="#">monsoon</a>
+        <a href="#">treeline</a>
+        <a href="#">switchbacks</a>
+        <a href="#">headlamp-hours</a>
+        <a href="#">bivouac</a>
+        <a href="#">glacier</a>
+        <a href="#">solo travel</a>
+        <a href="#">offline days</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ============ READER REPORTS ============ -->
+<section class="reports" id="reports">
+  <p class="eyebrow center">Reader Reports</p>
+  <h2 class="reveal">What arrives in the inbox</h2>
+
+  <div class="reports-carousel reveal">
+    <button id="prevReport" class="carousel-btn" aria-label="Previous report"><i class="fa-solid fa-chevron-left"></i></button>
+
+    <div class="reports-track">
+      <blockquote class="report-card active">
+        <p>“Reading dispatch twenty-nine talked me out of buying gear I didn't need, and into buying boots I did. That's a rare kind of honest.”</p>
+        <cite>Priya N. <span>— Bengaluru</span></cite>
+      </blockquote>
+      <blockquote class="report-card">
+        <p>“The line about arguing at 4,800 metres is the most honest thing I've read about hiking with a partner. Sent it to mine.”</p>
+        <cite>Tomas R. <span>— Ljubljana</span></cite>
+      </blockquote>
+      <blockquote class="report-card">
+        <p>“I've never wildcamped in my life and I still find myself checking every Sunday for the next entry. Something about the pace of it.”</p>
+        <cite>Effie K. <span>— Leeds</span></cite>
+      </blockquote>
+    </div>
+
+    <button id="nextReport" class="carousel-btn" aria-label="Next report"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <div class="report-dots" id="reportDots"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <form id="contactForm" novalidate>
+    <p class="eyebrow center">Send a Trail Report</p>
+    <h2>Tell me where you've been.</h2>
+
+    <div class="input-row">
+      <input type="text" placeholder="Name" id="cName" required>
+      <input type="email" placeholder="Email" id="cEmail" required>
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="Writing from (city, trail, tent…)" id="cFrom">
+      <input type="text" placeholder="Subject" id="cSubject">
+    </div>
+    <textarea placeholder="Your report…" id="cMessage" rows="6" required></textarea>
+
+    <button type="submit" class="btn btn-primary">Send Report</button>
+    <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="#home" class="logo small">TRAIL<span>HEAD</span></a>
+    <div class="follow">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+      <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="#" aria-label="Strava"><i class="fab fa-strava"></i></a>
+    </div>
+    <p class="credit">Written and photographed on the move © 2026 Jonas Reyes. All wrong turns reserved.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="script.js"></script>
+</body>
+</html>
